@@ -1,17 +1,13 @@
 /*
- * Shane Smyth
+ * Author:  Shane Smyth
  * Record Mood GUI - adds a new mood entry
  */
 
-package wellbuddymentalhealth;
-// LocalDate is used to check the date
+package mentalhealth;
+// LocalDate is used for today's date
 import java.time.LocalDate;
 // DateTimeFormatter sets the date pattern
 import java.time.format.DateTimeFormatter;
-// thrown if the date is not valid
-import java.time.format.DateTimeParseException;
-// STRICT means 31/02 is not allowed
-import java.time.format.ResolverStyle;
 // JOptionPane shows popup messages
 import javax.swing.JOptionPane;
 
@@ -73,44 +69,6 @@ public class GUI_RecordMood extends javax.swing.JFrame {
         radOverwh4.setActionCommand("4");
     }
 
-    // take spaces off the start and end
-    private String stripSpaces(String text) {
-        // remove spaces at the start
-        while (text.length() > 0) {
-            // substring(0, 1) is the first character
-            String first = text.substring(0, 1);
-            if (first.equals(" ")
-                    || first.equals("\n")
-                    || first.equals("\t")
-                    || first.equals("\r")) {
-                // drop the first character
-                text = text.substring(1);
-            } else {
-                // no more spaces at the start
-                break;
-            }
-        }
-        // remove spaces at the end
-        while (text.length() > 0) {
-            // last character in the string
-            String last = text.substring(
-                text.length() - 1);
-            if (last.equals(" ")
-                    || last.equals("\n")
-                    || last.equals("\t")
-                    || last.equals("\r")) {
-                // drop the last character
-                text = text.substring(
-                    0, text.length() - 1);
-            } else {
-                // no more spaces at the end
-                break;
-            }
-        }
-        // return the cleaned text
-        return text;
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -155,7 +113,12 @@ public class GUI_RecordMood extends javax.swing.JFrame {
         btnCancel = new javax.swing.JButton();
         btnSaveEntry = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         lblAppTitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblAppTitle.setText("WellBuddy");
@@ -397,31 +360,32 @@ public class GUI_RecordMood extends javax.swing.JFrame {
     this.dispose();
     }//GEN-LAST:event_btnCancelActionPerformed
 
+    // the X button goes back to the Mental Health menu
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+    // open the Mental Health menu
+    GUI_MoodManager menuScreen = new GUI_MoodManager();
+    // setLocationRelativeTo centres it
+    menuScreen.setLocationRelativeTo(this);
+    // setVisible(true) shows the menu
+    menuScreen.setVisible(true);
+    // DISPOSE_ON_CLOSE closes this screen
+    }//GEN-LAST:event_formWindowClosing
+
     // button for save
     private void btnSaveEntryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveEntryActionPerformed
         // getText reads the date box
-        // stripSpaces removes extra spaces
-        String date = stripSpaces(txtDate.getText());
+        // trim() removes spaces at the start and end
+        String date = txtDate.getText().trim();
         // getSelectedItem is the chosen mood
         // (String) casts it to a String
         String mood = (String) cmbMood.getSelectedItem();
         // getText reads the notes box
-        // stripSpaces removes extra spaces
-        String notes = stripSpaces(txtNotes.getText());
+        // trim() removes spaces at the start and end
+        String notes = txtNotes.getText().trim();
 
-        // this pattern is DD/MM/YYYY
-        DateTimeFormatter dateFormat = DateTimeFormatter
-        // uuuu means the year
-        .ofPattern("dd/MM/uuuu")
-        // STRICT rejects dates like 31/02
-        .withResolverStyle(ResolverStyle.STRICT);
-
-        // try, in case the date is not valid
-        try {
-            // parse checks the date text
-            LocalDate.parse(date, dateFormat);
-        // thrown if the date cannot be read
-        } catch (DateTimeParseException ex) {
+        // the date must be a real DD/MM/YYYY date
+        // isValidDate is shared in MoodManager
+        if (!MoodManager.isValidDate(date)) {
             // a popup to tell the user
             JOptionPane.showMessageDialog(this,
                 "Enter a valid date in DD/MM/YYYY format.");
@@ -496,12 +460,12 @@ public class GUI_RecordMood extends javax.swing.JFrame {
     private javax.swing.JLabel lbl2SOrad;
     private javax.swing.JLabel lbl3SOrad;
     private javax.swing.JLabel lblAppTitle;
-    private javax.swing.JLabel lblStressTitle;
-    private javax.swing.JLabel lblScaleHint;
     private javax.swing.JLabel lblDailyNote;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblMood;
+    private javax.swing.JLabel lblScaleHint;
     private javax.swing.JLabel lblSectionTitle;
+    private javax.swing.JLabel lblStressTitle;
     private javax.swing.JRadioButton radOverwh0;
     private javax.swing.JRadioButton radOverwh1;
     private javax.swing.JRadioButton radOverwh2;

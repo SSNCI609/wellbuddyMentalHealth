@@ -1,8 +1,8 @@
 /*
- * Shane Smyth
+ * Author:  Shane Smyth
  * Mental Health menu GUI
  */
-package wellbuddymentalhealth;
+package mentalhealth;
 
 // ArrayList is a list that can grow
 import java.util.ArrayList;
@@ -37,6 +37,22 @@ public class GUI_MoodManager extends javax.swing.JFrame {
             // so stress entries show their score
             // (this is polymorphism)
             text = text + e.getSummary();
+            // instanceof checks if the entry is Scorable
+            if (e instanceof Scorable) {
+                // cast to use the interface method
+                Scorable s = (Scorable) e;
+                // getScore comes from the interface
+                text = text + " | Score: " + s.getScore()
+                    // getScoreLabel is Low, Medium or High
+                    + " (" + s.getScoreLabel() + ")";
+            }
+            // getNotes is the note the user typed
+            String notes = e.getNotes();
+            // skip the notes line if there is nothing typed
+            if (!notes.trim().equals("")) {
+                // a new line with the notes under the entry
+                text = text + "\n    Notes: " + notes;
+            }
             // \n starts a new line in the popup
             text = text + "\n";
         }
@@ -62,7 +78,12 @@ public class GUI_MoodManager extends javax.swing.JFrame {
         btnManageEntries = new javax.swing.JButton();
         btnStatistics = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         lblAppTitle.setText("WellBuddy");
 
@@ -174,13 +195,13 @@ public class GUI_MoodManager extends javax.swing.JFrame {
             if (mood.equals("Very low")) {
                 veryLow = veryLow + 1;
             }
-            // Manager-slide: check then cast
-            if (e instanceof StressMoodEntry) {
-                StressMoodEntry s =
-                    (StressMoodEntry) e;
-                // getTotalStress is 0 to 12
+            // instanceof checks if it is Scorable
+            if (e instanceof Scorable) {
+                // cast so getScore() can be used
+                Scorable s = (Scorable) e;
+                // getScore is the stress, 0 to 12
                 stressTotal = stressTotal
-                    + s.getTotalStress();
+                    + s.getScore();
                 stressCount = stressCount + 1;
             }
         }
@@ -224,6 +245,18 @@ public class GUI_MoodManager extends javax.swing.JFrame {
             text = text + "\nAverage stress: "
                 + avg + " / 12";
         }
+        // the entry with the highest score
+        MoodEntry top = MentalHealthData.getManager()
+            .getHighestStressEntry();
+        // null means there is no scored entry
+        if (top != null) {
+            // cast to use the interface method
+            Scorable s = (Scorable) top;
+            // show the date and score of that entry
+            text = text + "\nHighest stress: "
+                + top.getDate()
+                + " (score " + s.getScore() + " / 12)";
+        }
         JOptionPane.showMessageDialog(
             this, text);
     }//GEN-LAST:event_btnStatisticsActionPerformed
@@ -252,11 +285,19 @@ public class GUI_MoodManager extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRecordMoodActionPerformed
 //button to main menu
     private void btnMainMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMainMenuActionPerformed
-        wellbuddy.GUI_Home nextScreen = new wellbuddy.GUI_Home();
-        nextScreen.setLocationRelativeTo(this);
-        nextScreen.setVisible(true);
-        dispose();
+        // wiring changed: no GUI_Home in this copy,
+        // so the mental health section works alone
+        // exit(0) closes the whole app
+        System.exit(0);
     }//GEN-LAST:event_btnMainMenuActionPerformed
+
+    // the X button closes the app
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // wiring changed: no GUI_Home in this copy,
+        // so the mental health section works alone
+        // exit(0) closes the whole app
+        System.exit(0);
+    }//GEN-LAST:event_formWindowClosing
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnMainMenu;
@@ -267,4 +308,16 @@ public class GUI_MoodManager extends javax.swing.JFrame {
     private javax.swing.JLabel lblAppTitle;
     private javax.swing.JLabel lblSectionTitle;
     // End of variables declaration//GEN-END:variables
+
+    // main starts the app on this screen
+    // wiring changed: WellBuddyApp is not in
+    // this copy, so the section starts here
+    public static void main(String[] args) {
+        // make the Mental Health menu
+        GUI_MoodManager menu = new GUI_MoodManager();
+        // setLocationRelativeTo(null) centres it
+        menu.setLocationRelativeTo(null);
+        // setVisible(true) shows the menu
+        menu.setVisible(true);
+    }
 }

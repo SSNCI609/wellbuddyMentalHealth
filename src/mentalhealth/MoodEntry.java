@@ -1,8 +1,8 @@
 /*
- * Shane Smyth
+ * Author:  Shane Smyth
  * Mood entry class - date, mood and notes
  */
-package wellbuddymentalhealth;
+package mentalhealth;
 
 public class MoodEntry {
 

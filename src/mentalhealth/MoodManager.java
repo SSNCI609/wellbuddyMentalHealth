@@ -1,8 +1,8 @@
 /*
- * Shane Smyth
+ * Author:  Shane Smyth
  * Mood manager - list of entries, save and load file
  */
-package wellbuddymentalhealth;
+package mentalhealth;
 
 // BufferedReader reads the file line by line
 import java.io.BufferedReader;
@@ -16,6 +16,14 @@ import java.io.FileWriter;
 import java.io.IOException;
 // PrintWriter writes text to the file
 import java.io.PrintWriter;
+// LocalDate is used to check the date
+import java.time.LocalDate;
+// DateTimeFormatter sets the date pattern
+import java.time.format.DateTimeFormatter;
+// thrown if the date is not valid
+import java.time.format.DateTimeParseException;
+// STRICT means 31/02 is not allowed
+import java.time.format.ResolverStyle;
 // ArrayList is a list that can grow
 import java.util.ArrayList;
 // JOptionPane shows popup messages
@@ -65,6 +73,79 @@ public class MoodManager {
     public int getEntryCount() {
         // size() is the number of entries
         return entries.size();
+    }
+
+    // true if the text is a real date in DD/MM/YYYY
+    // static = call it with MoodManager.isValidDate
+    // used by Record Mood and Manage Entries
+    public static boolean isValidDate(String date) {
+        // this pattern is DD/MM/YYYY
+        DateTimeFormatter dateFormat = DateTimeFormatter
+        // uuuu means the year
+        .ofPattern("dd/MM/uuuu")
+        // STRICT rejects dates like 31/02
+        .withResolverStyle(ResolverStyle.STRICT);
+        // try, in case the date is not valid
+        try {
+            // parse checks the date text
+            LocalDate.parse(date, dateFormat);
+        // thrown if the date cannot be read
+        } catch (DateTimeParseException ex) {
+            // not a real date
+            return false;
+        }
+        // no error, so the date is fine
+        return true;
+    }
+
+    // entries with a score above minScore
+    public ArrayList<MoodEntry> getEntriesAbove(int minScore) {
+        // empty list to hold the matches
+        ArrayList<MoodEntry> found = new ArrayList<>();
+        // index loop, one entry at a time
+        for (int i = 0; i < entries.size(); i++) {
+            // get(i) takes the entry at index i
+            MoodEntry e = entries.get(i);
+            // instanceof checks if the entry is Scorable
+            if (e instanceof Scorable) {
+                // cast to use the interface method
+                Scorable s = (Scorable) e;
+                // getScore comes from the interface
+                if (s.getScore() > minScore) {
+                    // add puts the match into found
+                    found.add(e);
+                }
+            }
+        }
+        // return gives the matches back
+        return found;
+    }
+
+    // the entry with the highest score
+    public MoodEntry getHighestStressEntry() {
+        // null means we have not found one yet
+        MoodEntry highest = null;
+        // start below any real score
+        int highestScore = -1;
+        // index loop, one entry at a time
+        for (int i = 0; i < entries.size(); i++) {
+            // get(i) takes the entry at index i
+            MoodEntry e = entries.get(i);
+            // instanceof checks if the entry is Scorable
+            if (e instanceof Scorable) {
+                // cast to use the interface method
+                Scorable s = (Scorable) e;
+                // keep the entry if its score is higher
+                if (s.getScore() > highestScore) {
+                    // remember the new highest score
+                    highestScore = s.getScore();
+                    // remember the entry itself
+                    highest = e;
+                }
+            }
+        }
+        // null if there were no scored entries
+        return highest;
     }
     
     // write every entry to the file, one per line

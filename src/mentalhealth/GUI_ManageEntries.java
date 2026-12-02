@@ -1,8 +1,8 @@
 /*
- * Shane Smyth
+ * Author:  Shane Smyth
  * Manage Entries GUI - search, show and delete
  */
-package wellbuddymentalhealth;
+package mentalhealth;
 
 // ArrayList is a list that can grow
 import java.util.ArrayList;
@@ -53,6 +53,22 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
             // so stress entries show their score
             // (this is polymorphism)
             text = text + e.getSummary();
+            // instanceof checks if the entry is Scorable
+            if (e instanceof Scorable) {
+                // cast to use the interface method
+                Scorable s = (Scorable) e;
+                // getScore comes from the interface
+                text = text + " | Score: " + s.getScore()
+                    // getScoreLabel is Low, Medium or High
+                    + " (" + s.getScoreLabel() + ")";
+            }
+            // getNotes is the note the user typed
+            String notes = e.getNotes();
+            // skip the notes line if there is nothing typed
+            if (!notes.trim().equals("")) {
+                // a new line with the notes under the entry
+                text = text + "\n    Notes: " + notes;
+            }
             // \n starts a new line in the popup
             text = text + "\n";
         }
@@ -64,6 +80,7 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
         lblAppTitle = new javax.swing.JLabel();
         lblSectionTitle = new javax.swing.JLabel();
         lblPreview = new javax.swing.JLabel();
@@ -72,38 +89,60 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
         lblHint = new javax.swing.JLabel();
         btnSearch = new javax.swing.JButton();
         btnShowAll = new javax.swing.JButton();
+        btnHighStress = new javax.swing.JButton();
         btnDeleteEntry = new javax.swing.JButton();
         btnRecordMood = new javax.swing.JButton();
         btnMentalHealthMenu = new javax.swing.JButton();
         btnMainMenu = new javax.swing.JButton();
         txtSearchDate = new javax.swing.JTextField();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("WellBuddy - Manage Entries");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
+
         lblAppTitle.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblAppTitle.setText("WellBuddy");
+
         lblSectionTitle.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
         lblSectionTitle.setText("Manage Entries");
+
         lblPreview.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
         lblPreview.setText("Search, view or delete your mood entries.");
+
         lblSearchDate.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
         lblSearchDate.setText("Search date (DD/MM/YYYY)");
+
         lblStatus.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
         lblStatus.setText("Entries");
+
         lblHint.setFont(new java.awt.Font("Helvetica Neue", 0, 12)); // NOI18N
         lblHint.setText("Type a date, then Search or Delete.");
+
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
+
         btnShowAll.setText("Show All");
         btnShowAll.addActionListener(this::btnShowAllActionPerformed);
+
+        btnHighStress.setText("Show High Stress");
+        btnHighStress.addActionListener(this::btnHighStressActionPerformed);
+
         btnDeleteEntry.setText("Delete Entry");
         btnDeleteEntry.addActionListener(this::btnDeleteEntryActionPerformed);
+
         btnRecordMood.setText("Record Mood");
         btnRecordMood.addActionListener(this::btnRecordMoodActionPerformed);
+
         btnMentalHealthMenu.setText("Mental Health Menu");
         btnMentalHealthMenu.addActionListener(this::btnMentalHealthMenuActionPerformed);
+
         btnMainMenu.setText("Main Menu");
         btnMainMenu.addActionListener(this::btnMainMenuActionPerformed);
+
         txtSearchDate.addActionListener(this::txtSearchDateActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -111,58 +150,64 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-            .addGap(24, 24, 24)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(lblAppTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(lblSectionTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(lblPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(lblSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGroup(layout.createSequentialGroup()
-            .addComponent(txtSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, 240, Short.MAX_VALUE)
-            .addGap(12, 12, 12)
-            .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(8, 8, 8)
-            .addComponent(btnShowAll, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 600, Short.MAX_VALUE)
-            .addComponent(lblHint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGroup(layout.createSequentialGroup()
-            .addComponent(btnRecordMood, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(24, 24, Short.MAX_VALUE)
-            .addComponent(btnDeleteEntry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(layout.createSequentialGroup()
-            .addComponent(btnMentalHealthMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(24, 24, Short.MAX_VALUE)
-            .addComponent(btnMainMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-            .addGap(24, 24, 24)));
+                .addGap(24, 24, 24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblAppTitle)
+                    .addComponent(lblSectionTitle)
+                    .addComponent(lblPreview)
+                    .addComponent(lblSearchDate)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(txtSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, 240, Short.MAX_VALUE)
+                        .addGap(12, 12, 12)
+                        .addComponent(btnSearch)
+                        .addGap(8, 8, 8)
+                        .addComponent(btnShowAll)
+                        .addGap(8, 8, 8)
+                        .addComponent(btnHighStress))
+                    .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 600, Short.MAX_VALUE)
+                    .addComponent(lblHint)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnRecordMood)
+                        .addGap(24, 24, Short.MAX_VALUE)
+                        .addComponent(btnDeleteEntry))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnMentalHealthMenu)
+                        .addGap(24, 24, Short.MAX_VALUE)
+                        .addComponent(btnMainMenu)))
+                .addGap(24, 24, 24))
+        );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-            .addGap(20, 20, 20)
-            .addComponent(lblAppTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(6, 6, 6)
-            .addComponent(lblSectionTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(8, 8, 8)
-            .addComponent(lblPreview, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(26, 26, 26)
-            .addComponent(lblSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(8, 8, 8)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-            .addComponent(txtSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(btnShowAll, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(16, 16, 16)
-            .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(12, 12, 12)
-            .addComponent(lblHint, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addGap(12, 12, 12)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-            .addComponent(btnRecordMood, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(btnDeleteEntry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(20, 20, 20)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-            .addComponent(btnMentalHealthMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(btnMainMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(20, 20, 20)));
+                .addGap(20, 20, 20)
+                .addComponent(lblAppTitle)
+                .addGap(6, 6, 6)
+                .addComponent(lblSectionTitle)
+                .addGap(8, 8, 8)
+                .addComponent(lblPreview)
+                .addGap(26, 26, 26)
+                .addComponent(lblSearchDate)
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtSearchDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnShowAll)
+                    .addComponent(btnHighStress))
+                .addGap(16, 16, 16)
+                .addComponent(lblStatus)
+                .addGap(12, 12, 12)
+                .addComponent(lblHint)
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRecordMood)
+                    .addComponent(btnDeleteEntry))
+                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnMentalHealthMenu)
+                    .addComponent(btnMainMenu))
+                .addGap(20, 20, 20))
+        );
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -170,12 +215,21 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // get the date from the text box
         // getText() reads what the user typed
-        String date = txtSearchDate.getText();
+        // trim() removes spaces at the start and end
+        String date = txtSearchDate.getText().trim();
         // .equals compares Strings, not ==
         if (date.equals("")) {
             // "" means they typed nothing
             JOptionPane.showMessageDialog(
                 this, "Type a date to search for.");
+            // return stops the method here
+            return;
+        }
+        // the date must be a real DD/MM/YYYY date
+        if (!MoodManager.isValidDate(date)) {
+            // a popup to tell the user
+            JOptionPane.showMessageDialog(this,
+                "Enter a valid date in DD/MM/YYYY format.");
             // return stops the method here
             return;
         }
@@ -218,11 +272,31 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
             .getManager().getEntries());
     }//GEN-LAST:event_btnShowAllActionPerformed
 
+    // button for show high stress
+    private void btnHighStressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHighStressActionPerformed
+        // scores above this number count as high
+        int limit = 8;
+        // getEntriesAbove keeps only the high scores
+        ArrayList<MoodEntry> high =
+            MentalHealthData.getManager()
+                .getEntriesAbove(limit);
+        // .isEmpty means nothing was above the limit
+        if (high.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                this, "No entries with a score above "
+                + limit + ".");
+            // return stops the method here
+            return;
+        }
+        // show only the high entries
+        showEntries(high);
+    }//GEN-LAST:event_btnHighStressActionPerformed
+
     // button for delete entry
     private void btnDeleteEntryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteEntryActionPerformed
         // use the search box, or ask for a date
         // getText() reads the search box
-        String date = txtSearchDate.getText();
+        String date = txtSearchDate.getText().trim();
         // empty box, so ask in a popup
         if (date.equals("")) {
             date = JOptionPane.showInputDialog(
@@ -233,35 +307,91 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
             // stop, do not delete anything
             return;
         }
+        // trim() removes spaces at the start and end
+        date = date.trim();
         // they pressed OK with no date
         if (date.equals("")) {
             JOptionPane.showMessageDialog(
                 this, "Type a date to delete.");
             return;
         }
+        // the date must be a real DD/MM/YYYY date
+        if (!MoodManager.isValidDate(date)) {
+            // a popup to tell the user
+            JOptionPane.showMessageDialog(this,
+                "Enter a valid date in DD/MM/YYYY format.");
+            // return stops the method here
+            return;
+        }
         ArrayList<MoodEntry> list =
             MentalHealthData.getManager()
                 .getEntries();
-        // find the first entry on that date
-        // null means we have not found one yet
-        MoodEntry entry = null;
+        // matches holds every entry on that date
+        ArrayList<MoodEntry> matches =
+            new ArrayList<>();
         // index loop, one entry at a time
         for (int i = 0; i < list.size(); i++) {
             MoodEntry e = list.get(i);
-            // still looking for the first match
-            if (entry == null
-                    // .equals compares the dates
-                    && e.getDate().equals(date)) {
-                // keep this one as the match
-                entry = e;
+            // .equals compares the dates
+            if (e.getDate().equals(date)) {
+                // add keeps this one as a match
+                matches.add(e);
             }
         }
-        // still null, so nothing matched
-        if (entry == null) {
+        // empty list, so nothing matched
+        if (matches.isEmpty()) {
             JOptionPane.showMessageDialog(
                 this, "No entry found for "
                 + date + ".");
             return;
+        }
+        // entry is the one that will be deleted
+        // start with the first match
+        MoodEntry entry = matches.get(0);
+        // more than one match, so the user chooses
+        if (matches.size() > 1) {
+            // one line of text for each match
+            String[] choices =
+                new String[matches.size()];
+            // index loop, one match at a time
+            for (int i = 0; i < matches.size(); i++) {
+                MoodEntry m = matches.get(i);
+                // number, then the summary
+                String line = (i + 1) + ". "
+                    + m.getSummary();
+                // getNotes is the note the user typed
+                String notes = m.getNotes();
+                // keep long notes short
+                if (notes.length() > 30) {
+                    notes = notes.substring(0, 30)
+                        + "...";
+                }
+                // add the notes if there are any
+                if (!notes.trim().equals("")) {
+                    line = line + " - " + notes;
+                }
+                choices[i] = line;
+            }
+            // a popup with a list to pick from
+            Object picked =
+                JOptionPane.showInputDialog(this,
+                    "More than one entry on " + date
+                    + ". Choose one to delete:",
+                    "Choose entry",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null, choices, choices[0]);
+            // Cancel was pressed, picked is null
+            if (picked == null) {
+                return;
+            }
+            // find which line was picked
+            for (int i = 0; i < choices.length; i++) {
+                // .equals compares the text
+                if (choices[i].equals(picked)) {
+                    // use the matching entry
+                    entry = matches.get(i);
+                }
+            }
         }
         // confirm before it is removed
         String ans =
@@ -307,11 +437,24 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
 
     // button to main menu
     private void btnMainMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMainMenuActionPerformed
-        wellbuddy.GUI_Home nextScreen = new wellbuddy.GUI_Home();
+        // wiring changed: no GUI_Home in this copy,
+        // so go back to the Mental Health menu
+        GUI_MoodManager nextScreen = new GUI_MoodManager();
         nextScreen.setLocationRelativeTo(this);
         nextScreen.setVisible(true);
         dispose();
     }//GEN-LAST:event_btnMainMenuActionPerformed
+
+    // the X button goes back to the Mental Health menu
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // open the Mental Health menu
+        GUI_MoodManager nextScreen = new GUI_MoodManager();
+        // setLocationRelativeTo centres it
+        nextScreen.setLocationRelativeTo(this);
+        // setVisible(true) shows the menu
+        nextScreen.setVisible(true);
+        // DISPOSE_ON_CLOSE closes this screen
+    }//GEN-LAST:event_formWindowClosing
 
     // search date
     private void txtSearchDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchDateActionPerformed
@@ -322,6 +465,7 @@ public class GUI_ManageEntries extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDeleteEntry;
+    private javax.swing.JButton btnHighStress;
     private javax.swing.JButton btnMainMenu;
     private javax.swing.JButton btnMentalHealthMenu;
     private javax.swing.JButton btnRecordMood;
